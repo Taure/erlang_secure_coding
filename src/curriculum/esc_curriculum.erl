@@ -1058,7 +1058,7 @@ sensitive_data_module() ->
                             "    case check_hash(Username, Hash) of\n"
                             "        ok -> {ok, generate_token()};\n"
                             "        error -> {error, invalid}\n"
-                            "    end."
+                            "    end."/utf8
                         >>,
                         vulnerable => true,
                         explanation => <<
@@ -1077,7 +1077,7 @@ sensitive_data_module() ->
                             "%% Extracting a sub-binary keeps parent alive\n"
                             "<<_Header:64/binary, Token:32/binary, _/binary>> = Response,\n"
                             "%% Token is a sub-binary — the entire Response\n"
-                            "%% stays in memory as long as Token is referenced"
+                            "%% stays in memory as long as Token is referenced"/utf8
                         >>,
                         vulnerable => true,
                         explanation => <<
@@ -1233,7 +1233,7 @@ sensitive_data_module() ->
                             "    {ok, #{get_key => KeyFun, sessions => #{}}}.\n\n"
                             "sign_token(Token, #{get_key := GetKey}) ->\n"
                             "    Key = GetKey(),\n"
-                            "    crypto:mac(hmac, sha256, Key, Token)."
+                            "    crypto:mac(hmac, sha256, Key, Token)."/utf8
                         >>,
                         vulnerable => false,
                         explanation => <<
@@ -1302,7 +1302,7 @@ sensitive_data_module() ->
                         id => <<"b">>,
                         text => <<
                             "The GC does not scrub deallocated heap regions — "
-                            "old values remain until overwritten"
+                            "old values remain until overwritten"/utf8
                         >>
                     },
                     #{id => <<"c">>, text => <<"Erlang variables are mutable and cached">>},
@@ -1371,7 +1371,7 @@ sensitive_data_module() ->
                         id => <<"b">>,
                         text => <<
                             "rand uses a deterministic PRNG — if the seed is known, "
-                            "all outputs are predictable"
+                            "all outputs are predictable"/utf8
                         >>
                     },
                     #{id => <<"c">>, text => <<"rand only produces integers, not binaries">>},
