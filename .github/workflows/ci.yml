@@ -21,3 +21,6 @@ jobs:
       enable-sbom-scan: true
       enable-summary: true
       enable-dependency-submission: true
+      enable-elp-lint: true
+      enable-elp-eqwalize: true
+      elp-eqwalize-scope: 'all'
