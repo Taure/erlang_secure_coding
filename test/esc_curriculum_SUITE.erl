@@ -10,7 +10,8 @@
     get_module_returns_error_for_unknown/1,
     sections_have_content/1,
     quiz_questions_have_correct_answer/1,
-    quiz_question_ids_unique_per_module/1
+    quiz_question_ids_unique_per_module/1,
+    text_is_utf8/1
 ]).
 
 all() ->
@@ -26,7 +27,8 @@ groups() ->
             get_module_returns_error_for_unknown,
             sections_have_content,
             quiz_questions_have_correct_answer,
-            quiz_question_ids_unique_per_module
+            quiz_question_ids_unique_per_module,
+            text_is_utf8
         ]}
     ].
 
@@ -132,3 +134,21 @@ quiz_question_ids_unique_per_module(_Config) ->
         end,
         esc_curriculum:modules()
     ).
+
+text_is_utf8(_Config) ->
+    lists:foreach(
+        fun(Text) ->
+            ?assertEqual(Text, unicode:characters_to_binary(Text)),
+            ?assertEqual(nomatch, re:run(Text, ~"[\\x00-\\x08\\x0B-\\x1F]"), Text)
+        end,
+        texts(esc_curriculum:modules())
+    ).
+
+texts(Bin) when is_binary(Bin) ->
+    [Bin];
+texts(List) when is_list(List) ->
+    [Text || Item <- List, Text <- texts(Item)];
+texts(Map) when is_map(Map) ->
+    texts(maps:values(Map));
+texts(_) ->
+    [].
