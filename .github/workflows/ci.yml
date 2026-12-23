@@ -11,10 +11,11 @@ permissions:
 
 jobs:
   ci:
-    uses: Taure/erlang-ci/.github/workflows/ci.yml@v2.5.1
+    uses: Taure/erlang-ci/.github/workflows/ci.yml@v2.11.0
     with:
       enable-ct: true
       enable-audit: true
+      audit-provenance: true
       enable-coverage: true
       enable-sbom: true
       enable-sbom-scan: true
